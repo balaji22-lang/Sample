@@ -1,0 +1,249 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  
+  .app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .app__body {
+    display: flex;
+    flex: 1;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 1));
+    background-color: #121212;
+    position: relative;
+  }
+
+  /* Mobile Navigation Toggle */
+  .mobile-nav-toggle {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1001;
+    background: rgba(0, 0, 0, 0.8);
+    border: none;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+  }
+
+  .mobile-nav-toggle:hover {
+    background: rgba(0, 0, 0, 0.9);
+  }
+
+  .mobile-nav-toggle i {
+    font-size: 20px;
+  }
+
+  /* Smooth scrolling for mobile */
+  .main {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 1024px) {
+    .app__body {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .app__body {
+      margin-left: 0;
+    }
+    
+    .mobile-nav-toggle {
+      display: flex;
+      top: 120px;
+      left: 20px;
+      padding: 14px;
+      min-width: 48px;
+      min-height: 48px;
+      background: rgba(0, 0, 0, 0.9);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Prevent body scroll when mobile menu is open */
+    body.sidebar-open {
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    body {
+      font-size: 14px;
+    }
+
+    .mobile-nav-toggle {
+      top: 100px;
+      left: 16px;
+      padding: 12px;
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+
+  /* Touch-friendly improvements */
+  @media (hover: none) and (pointer: coarse) {
+    .sidebar__option,
+    .main__card,
+    .quickPick__item,
+    .songItem {
+      min-height: 44px;
+    }
+    
+    .player__controls i {
+      min-width: 44px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Larger touch targets for mobile */
+    .main__headerLeft i,
+    .main__profile {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    /* Disable hover effects on touch devices */
+    .sidebar__option:hover,
+    .main__card:hover,
+    .quickPick__item:hover,
+    .songItem:hover {
+      background-color: inherit;
+    }
+  }
+
+  /* High DPI display optimizations */
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .mobile-nav-toggle {
+      border: 0.5px solid rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  /* Dark mode support */
+  @media (prefers-color-scheme: dark) {
+    .mobile-nav-toggle {
+      background: rgba(0, 0, 0, 0.9);
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .main,
+    .player,
+    .mobile-nav-toggle {
+      transition: none;
+    }
+  }
+
+  /* Safe area support for notched devices */
+  @supports (padding: max(0px)) {
+    .mobile-nav-toggle {
+      top: max(16px, env(safe-area-inset-top));
+      left: max(16px, env(safe-area-inset-left));
+    }
+  }
+
+  /* Mobile-specific optimizations */
+  @media (max-width: 768px) {
+    /* Ensure proper stacking context */
+    .app {
+      z-index: 1;
+    }
+    
+    .app__body {
+      z-index: 2;
+    }
+    
+    /* Improve mobile performance */
+    .main {
+      will-change: scroll-position;
+      transform: translateZ(0);
+    }
+    
+    /* Better mobile touch handling */
+    .mobile-nav-toggle:active {
+      transform: scale(0.95);
+      background: rgba(0, 0, 0, 0.95);
+    }
+  }
+
+  /* Extra small device optimizations */
+  @media (max-width: 360px) {
+    .mobile-nav-toggle {
+      top: 8px;
+      left: 8px;
+      padding: 8px;
+      min-width: 40px;
+      min-height: 40px;
+    }
+    
+    .mobile-nav-toggle i {
+      font-size: 18px;
+    }
+  }
+
+  /* Landscape mobile optimizations */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .mobile-nav-toggle {
+      top: 8px;
+      left: 8px;
+      padding: 8px;
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    .mobile-nav-toggle,
+    .sidebar,
+    .player {
+      display: none !important;
+    }
+    
+    .app__body {
+      margin-left: 0 !important;
+    }
+    
+    .main {
+      height: auto !important;
+      overflow: visible !important;
+    }
+  }
+
+  
